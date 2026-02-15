@@ -15,7 +15,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Intersection Observer for fade-in animations
 const observerOptions = {
     threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    rootMargin: '0px 0px -100px 0px'
 };
 
 const observer = new IntersectionObserver((entries) => {
@@ -23,9 +23,26 @@ const observer = new IntersectionObserver((entries) => {
         if (entry.isIntersecting) {
             entry.target.style.opacity = '1';
             entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('visible');
         }
     });
 }, observerOptions);
+
+// Gallery items observer
+const galleryObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0) scale(1)';
+            }, index * 50);
+            galleryObserver.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+});
 
 // Observe all project cards and featured cards
 document.addEventListener('DOMContentLoaded', () => {
@@ -36,6 +53,27 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.transform = 'translateY(30px)';
         card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(card);
+    });
+
+    // Observe gallery items
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    galleryItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(30px) scale(0.95)';
+        item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        galleryObserver.observe(item);
+    });
+
+    // Handle lazy loaded images
+    const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+    lazyImages.forEach(img => {
+        if (img.complete) {
+            img.classList.add('loaded');
+        } else {
+            img.addEventListener('load', () => {
+                img.classList.add('loaded');
+            });
+        }
     });
 
     // Add parallax effect to header
@@ -147,6 +185,94 @@ document.addEventListener('DOMContentLoaded', () => {
             scrollIndicator.style.opacity = '0';
         } else {
             scrollIndicator.style.opacity = '1';
+        }
+    });
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.querySelector('.lightbox-caption');
+    const closeBtn = document.querySelector('.lightbox-close');
+    const prevBtn = document.querySelector('.lightbox-prev');
+    const nextBtn = document.querySelector('.lightbox-next');
+
+    let currentImageIndex = 0;
+    let galleryImages = [];
+
+    // Collect all gallery images
+    const collectGalleryImages = () => {
+        galleryImages = Array.from(document.querySelectorAll('.gallery-item img'));
+    };
+
+    collectGalleryImages();
+
+    // Open lightbox
+    document.querySelectorAll('.gallery-item').forEach((item, index) => {
+        item.addEventListener('click', function() {
+            const img = this.querySelector('img');
+            const caption = this.getAttribute('data-caption') || img.alt;
+
+            lightbox.style.display = 'block';
+            lightboxImg.src = img.src;
+            lightboxCaption.textContent = caption;
+            currentImageIndex = index;
+
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    // Close lightbox
+    const closeLightbox = () => {
+        lightbox.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    };
+
+    closeBtn.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', function(e) {
+        if (e.target === lightbox || e.target === lightboxImg) {
+            closeLightbox();
+        }
+    });
+
+    // Navigate images
+    const showImage = (index) => {
+        if (index < 0) {
+            currentImageIndex = galleryImages.length - 1;
+        } else if (index >= galleryImages.length) {
+            currentImageIndex = 0;
+        } else {
+            currentImageIndex = index;
+        }
+
+        const img = galleryImages[currentImageIndex];
+        const item = img.closest('.gallery-item');
+        const caption = item.getAttribute('data-caption') || img.alt;
+
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = caption;
+    };
+
+    prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentImageIndex - 1);
+    });
+
+    nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showImage(currentImageIndex + 1);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (lightbox.style.display === 'block') {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                showImage(currentImageIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                showImage(currentImageIndex + 1);
+            }
         }
     });
 

@@ -15,7 +15,7 @@
         <div class="header-content">
             <div class="profile-section">
                 <div class="profile-image-wrapper">
-                    <img src="profile.jpg" alt="Adriana Parreira" class="profile-image">
+                    <img src="adriana-foto.jpeg" alt="Adriana Parreira" class="profile-image">
                     <div class="decorative-leaves left"></div>
                     <div class="decorative-leaves right"></div>
                 </div>
@@ -24,11 +24,7 @@
                         <span class="name-primary">ADRIANA</span>
                         <span class="name-secondary">PARREIRA</span>
                     </h1>
-                    <p class="birth-date">02/02/1977</p>
                     <div class="contact-info">
-                        <a href="tel:+5562999015748" class="contact-item">
-                            <span class="icon">📱</span> (62) 99901-5748
-                        </a>
                         <a href="mailto:adriana.parreira@gmail.com" class="contact-item">
                             <span class="icon">✉️</span> adriana.parreira@gmail.com
                         </a>
@@ -45,13 +41,18 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h2 class="section-title hero-title">Produtora Cultural</h2>
-            <p class="hero-subtitle">Produção executiva e elaboração de projetos culturais</p>
+            <p class="hero-label">PRODUÇÃO CULTURAL</p>
+            <h2 class="section-title hero-title">Transformando projetos em <em class="highlight-text">arte</em></h2>
+            <p class="hero-subtitle">Produção executiva e elaboração de projetos culturais desde 2019</p>
+            <div class="hero-cta">
+                <a href="mailto:adriana.parreira@gmail.com" class="btn-primary">Entre em Contato</a>
+                <a href="#productions" class="btn-secondary">Ver Projetos</a>
+            </div>
         </div>
     </section>
 
     <!-- Productions Section -->
-    <section class="productions">
+    <section id="productions" class="productions">
         <div class="container">
             <h2 class="section-title">Produções Recentes</h2>
 
@@ -271,6 +272,212 @@
         </div>
     </section>
 
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption"></div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeria de <em class="highlight-text">projetos</em></h2>
+            <p class="gallery-subtitle">Momentos que marcaram nossa trajetória cultural</p>
+
+            <!-- 2026 -->
+            <div class="gallery-year">
+                <h3 class="gallery-year-title">2026</h3>
+                <div class="gallery-grid gallery-2026">
+                    <div class="gallery-item" data-caption="Cláudia Vieira: 30 anos de música e emoção">
+                        <img src="images/2026 A.jpeg" alt="Cláudia Vieira 30 anos de música e emoção" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Cláudia Vieira: 30 anos</h4>
+                            <p>Música e emoção</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-caption="Cláudia Vieira - Celebração de uma trajetória">
+                        <img src="images/2026 B.jpeg" alt="Cláudia Vieira 30 anos" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Cláudia Vieira</h4>
+                            <p>Celebração de uma trajetória</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2025 -->
+            <div class="gallery-year">
+                <h3 class="gallery-year-title">2025</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item large" data-caption="Turnê 30 Anos Europa - Portugal e Espanha">
+                        <img src="images/2025.jpeg" alt="Turnê Europa - Maria Eugênia" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Turnê 30 Anos Europa</h4>
+                            <p>Portugal e Espanha</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Goiânia Blues Festival - 2ª Edição 2025">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (15).jpeg" alt="Goiânia Blues Festival 2025" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Goiânia Blues Festival</h4>
+                            <p>2ª Edição - 2025</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Oficina de Produção Musical e Arranjos">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (17).jpeg" alt="Oficina de produção musical" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Oficina de Produção Musical</h4>
+                            <p>Arranjos para gravação de áudio</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Jóias do Cerrado - Celebrando a cultura goiana">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (16).jpeg" alt="Jóias do Cerrado" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Jóias do Cerrado</h4>
+                            <p>Celebrando a cultura goiana</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2024 -->
+            <div class="gallery-year">
+                <h3 class="gallery-year-title">2024</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item large" data-caption="EduCanto 2024 - Música e Educação Caminhando Juntas">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (3).jpeg" alt="EduCanto 2024" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>EduCanto 2024</h4>
+                            <p>Música e Educação Caminhando Juntas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Quartas de Salão - Larissa Moura y Los Comparsas">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (12).jpeg" alt="Quartas de Salão" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Quartas de Salão</h4>
+                            <p>Larissa Moura y Los Comparsas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item small" data-caption="Música na Varanda - Eventos culturais">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (14).jpeg" alt="Música na Varanda" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Música na Varanda</h4>
+                            <p>Eventos culturais</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Prosas Musicais - Apresentações culturais">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (13).jpeg" alt="Eventos 2024" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Prosas Musicais</h4>
+                            <p>Apresentações culturais</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2023 -->
+            <div class="gallery-year">
+                <h3 class="gallery-year-title">2023</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item large" data-caption="EduCanto 2023 - 37 cidades contempladas">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (4).jpeg" alt="EduCanto 2023" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>EduCanto 2023</h4>
+                            <p>37 cidades contempladas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Goiânia Canto de Ouro - 12ª Edição 2023">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (6).jpeg" alt="Goiânia Canto de Ouro" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Goiânia Canto de Ouro</h4>
+                            <p>12ª Edição - 2023</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item small" data-caption="22º Canto da Primavera - Maria Eugênia">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (7).jpeg" alt="22º Canto da Primavera" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>22º Canto da Primavera</h4>
+                            <p>Maria Eugênia</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item large" data-caption="Goiânia Blues Festival - 1ª Edição 2023">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.01 (2).jpeg" alt="Goiânia Blues Festival" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Goiânia Blues Festival</h4>
+                            <p>1ª Edição - 2023</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="EduCanto - Apresentações em escolas">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (5).jpeg" alt="EduCanto apresentações" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>EduCanto</h4>
+                            <p>Apresentações em escolas</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item tall" data-caption="Circuito Musical IF Goiano - Cláudia Vieira e Maria Eugênia">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (10).jpeg" alt="Circuito Musical IF Goiano" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Circuito Musical IF Goiano</h4>
+                            <p>Cláudia Vieira e Maria Eugênia</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item small" data-caption="MPB em Série 2023 - Festival de MPB">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (8).jpeg" alt="MPB em Série 2023" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>MPB em Série 2023</h4>
+                            <p>Festival de MPB</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Prosas Musicais - Creuza Arrais e Maria Eugênia">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02.jpeg" alt="Prosas Musicais" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Prosas Musicais</h4>
+                            <p>Creuza Arrais e Maria Eugênia</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item small" data-caption="MPB em Série - Grandes nomes da MPB">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (9).jpeg" alt="MPB em Série - Artistas" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>MPB em Série</h4>
+                            <p>Grandes nomes da MPB</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item medium" data-caption="Circuito Musical 2 - IF Goiano">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (11).jpeg" alt="Circuito Musical 2" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>Circuito Musical 2</h4>
+                            <p>IF Goiano</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2022 -->
+            <div class="gallery-year">
+                <h3 class="gallery-year-title">2022</h3>
+                <div class="gallery-grid gallery-2022">
+                    <div class="gallery-item" data-caption="MPB em Série 2022 - João Caetano, Cláudia Vieira, Pádua, TomChris">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (2).jpeg" alt="MPB em Série 2022" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>MPB em Série 2022</h4>
+                            <p>João Caetano, Cláudia Vieira, Pádua, TomChris</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-caption="SomCorrente - Maria Eugênia e banda">
+                        <img src="images/WhatsApp Image 2026-02-14 at 21.33.02 (1).jpeg" alt="SomCorrente" loading="lazy">
+                        <div class="gallery-overlay">
+                            <h4>SomCorrente</h4>
+                            <p>Maria Eugênia e banda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -282,7 +489,6 @@
                 </div>
                 <div class="footer-section">
                     <h4>Contato</h4>
-                    <p>(62) 99901-5748</p>
                     <p>adriana.parreira@gmail.com</p>
                     <p>@adrianaparreiraproducoes</p>
                 </div>
