@@ -173,10 +173,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .name-secondary {
-    color: var(--text-secondary);
+    color: #52525b;
     font-weight: 700;
     text-transform: uppercase;
-    opacity: 0.6;
 }
 
 .birth-date {
